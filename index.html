@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DulaChem — Innovation & Product Development Request Form</title>
+  <style>
+    :root {
+      --navy: #071120;
+      --emerald: #064e3b;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+    .wrap {
+      max-width: 740px; margin: 0 auto; background: var(--card);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 14px 32px rgba(15,23,42,0.1);
+      border-top: 6px solid var(--emerald);
+    }
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 0%, #0b2538 55%, var(--emerald) 100%);
+      color: #fff; padding: 24px 22px;
+    }
+    .tag {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13.5px; color: #e2e8f0; }
+
+    .ceo-strip {
+      background: #0f172a; color: #fef3c7; padding: 11px 20px;
+      font-size: 13px; font-weight: 700; border-bottom: 2px solid var(--gold);
+    }
+
+    .info-box {
+      margin: 16px 20px 0; padding: 15px 16px; border-radius: 14px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 13.5px;
+    }
+    .info-box strong { color: var(--emerald); }
+
+    form { padding: 20px; }
+    .field { margin-bottom: 16px; }
+    label.field-label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 6px; color: var(--text); }
+    .sub-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .choice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px;
+    }
+    .choice-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: #fff; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .choice-item input { width: auto; margin: 0; accent-color: var(--teal); }
+
+    input[type="text"], input[type="tel"], input[type="number"], input[type="date"], input[type="file"], select, textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: 11px; font-size: 14px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.14);
+    }
+
+    .milestone-card {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .milestone-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .step-badge {
+      font-size: 12px; font-weight: 800; color: var(--navy);
+      background: #e2e8f0; padding: 3px 10px; border-radius: 999px;
+    }
+    .auto-date-pill {
+      font-size: 12px; font-weight: 700; color: var(--emerald);
+      background: #d1fae5; padding: 3px 10px; border-radius: 999px;
+    }
+    .btn-remove {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-add-step {
+      background: var(--navy); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .summary-bar {
+      background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .summary-bar strong { color: #6ee7b7; font-size: 17px; }
+
+    .bank-box {
+      background: var(--gold-bg); border: 1.5px solid #f59e0b; border-radius: 14px;
+      padding: 16px; margin-bottom: 16px; font-size: 13.5px;
+    }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+    .bank-cell { background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 12px; }
+    .bank-cell span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .bank-cell strong { font-size: 13.5px; color: var(--text); }
+    .copy-btn {
+      margin-top: 10px; background: var(--navy); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .checkbox-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #f8fafc; border: 1.5px solid var(--border); padding: 12px;
+      border-radius: 11px; cursor: pointer; font-size: 13px;
+    }
+    .checkbox-card input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--emerald); }
+
+    .btn-wa {
+      width: 100%; border: none; border-radius: 12px; padding: 14px 18px;
+      background: linear-gradient(135deg, #22c55e 0%, var(--wa) 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22,163,74,0.28);
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    .error-msg {
+      background: #fef2f2; border: 1.5px solid #fca5a5; color: var(--danger);
+      padding: 10px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      margin-bottom: 14px; display: none;
+    }
+    .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="tag">R&amp;D • LAUNCH • RELAUNCH • IDEA-TO-PRODUCT</span>
+      <h1>DulaChem — Innovation &amp; Product Development Request Form</h1>
+      <p>අලුත් නිෂ්පාදනයක් එළිදැක්වීමට, පවතින නිෂ්පාදනයක් වැඩිදියුණු කිරීමට හෝ ඔබේ අදහස යථාර්ථයක් කිරීමට DulaChem CEO සමඟ සාකච්ඡා කළ එකඟතාව මත ඉල්ලුම් පත්‍රය.</p>
+    </div>
+
+    <div class="ceo-strip">
+      DulaChem CEO (Lead Authority) — සාකච්ඡාවෙන් එකඟ වූ මුදල සහ Target Delivery දිනය මත පදනම් වූ Milestone Form
+    </div>
+
+    <div class="info-box">
+      <strong>ගාස්තු සහ පියවර ක්‍රමවේදය:</strong><br />
+      • මෙම සේවාවට පෙර සැකසූ ස්ථිර ගාස්තුවක් නැත. DulaChem CEO සමඟ සාකච්ඡා කර <strong>එකඟ වූ මුදල (Agreed Amount)</strong> පළමු/අදාළ step එකේ ඇතුළත් කරන්න.<br />
+      • සෑම step එකක්ම add කරන/update කරන දිනය <strong>ස්වයංක්‍රීයව (Auto Date)</strong> සටහන් වන අතර, අදාළ පියවර ලබා දෙන බවට එකඟ වූ <strong>බලාපොරොත්තු දිනය (Expected Delivery Date)</strong> ද සඳහන් කළ හැක.
+    </div>
+
+    <form id="innovationRequestForm" onsubmit="handleSubmit(event)">
+      <div id="formError" class="error-msg"></div>
+
+      <!-- 1. Source -->
+      <div class="field">
+        <label class="field-label">1. ඔබ මේ ආයතනය / පෝරමය ගැන මුලින්ම දැනගත්තේ කොහෙන්ද? *</label>
+        <div class="choice-grid" id="sourceGroup">
+          <label class="choice-item"><input type="checkbox" name="source" value="WhatsApp" /> WhatsApp</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Facebook" /> Facebook</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="TikTok" /> TikTok</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Instagram" /> Instagram</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Direct CEO Discussion / Referral" /> Direct Discussion / Referral</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Website / Demo Link" /> Website / Demo Link</label>
+        </div>
+      </div>
+
+      <!-- 2. Name & Organization -->
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="clientName">2. ඔබේ නම (Full Name) *</label>
+          <input type="text" id="clientName" placeholder="උදා: Kasun Perera / CEO Name" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="orgName">3. ආයතනයේ නම (Organization / Company, ඇත්නම්)</label>
+          <input type="text" id="orgName" placeholder="ඇත්නම් පමණක් ඇතුළත් කරන්න" />
+        </div>
+      </div>
+
+      <!-- 3. WhatsApp & Request Type -->
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="clientWa">4. ඔබේ WhatsApp අංකය *</label>
+          <input type="tel" id="clientWa" placeholder="උදා: 077 123 4567" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="requestType">5. ඉල්ලුමේ ස්වභාවය *</label>
+          <select id="requestType" required>
+            <option value="">-- තෝරන්න --</option>
+            <option value="New Product Launch (අලුත් නිෂ්පාදනයක් එළිදැක්වීම)">New Product Launch (අලුත් නිෂ්පාදනයක් එළිදැක්වීම)</option>
+            <option value="Product Improvement / Relaunch (වැඩිදියුණු කිරීම / නැවත වෙළඳපොළට)">Product Improvement / Relaunch (වැඩිදියුණු කිරීම / නැවත වෙළඳපොළට)</option>
+            <option value="Idea to Reality / R&D (අදහසක් යථාර්ථයක් කිරීම)">Idea to Reality / R&amp;D (අදහසක් යථාර්ථයක් කිරීම)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4. Short summary of what they want to develop -->
+      <div class="field">
+        <label class="field-label" for="scopeSummary">6. ඔබ Develop කිරීමට බලාපොරොත්තු වන දේ සැකෙවින් (Short Summary) *</label>
+        <textarea id="scopeSummary" rows="3" placeholder="නිෂ්පාදනය, අපේක්ෂිත ගුණාංග, packaging/formulation හෝ market goal කෙටියෙන් ලියන්න..." required></textarea>
+      </div>
+
+      <!-- 5. Payment / Entry Date (Auto Today) -->
+      <div class="field">
+        <label class="field-label" for="entryDate">7. ගෙවීම / ඇතුළත් කරන දිනය (Auto Today) *</label>
+        <input type="date" id="entryDate" required />
+        <div class="sub-hint">වැඩේ කරන / ගෙවන අද දිනය ස්වයංක්‍රීයව වැටේ.</div>
+      </div>
+
+      <!-- 6. Agreed Amount (Rs.) -->
+      <div class="field">
+        <label class="field-label" for="agreedAmount">8. එකඟ වූ මුදල (Rs. / රුපියල්) *</label>
+        <input type="number" id="agreedAmount" min="0" step="0.01" placeholder="උදා: 150000" oninput="updateAmountPreview()" required />
+        <div class="sub-hint" id="amountPreview">Rs. 0.00</div>
+      </div>
+
+      <!-- 7. Bank Details & Payment Ref / Slip -->
+      <div class="bank-box">
+        <div class="section-title" style="font-weight:800; color:var(--navy); margin-bottom:6px;">9. බැංකු විස්තර (BOC Bank Transfer Details)</div>
+        <div class="bank-grid">
+          <div class="bank-cell"><span>Account Name</span><strong>K.G.Kushan Prasanga</strong></div>
+          <div class="bank-cell"><span>Bank</span><strong>BOC (Bank of Ceylon)</strong></div>
+          <div class="bank-cell"><span>Account Number</span><strong id="accNo">84143377</strong></div>
+          <div class="bank-cell"><span>Branch</span><strong>Agalawatta</strong></div>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyAcc()">📋 Account Number (84143377) Copy කරන්න</button>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="field-label" for="paymentMethod">ගෙවීම කළ ක්‍රමය (Deposit / Transfer) *</label>
+            <select id="paymentMethod" required>
+              <option value="">-- තෝරන්න --</option>
+              <option value="Bank Deposit (Branch / CDM)">Bank Deposit (Branch / CDM)</option>
+              <option value="Online Banking">Online Banking</option>
+              <option value="Fund Transfer (CEFT / SLIPS / App)">Fund Transfer (CEFT / SLIPS / App)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="field-label" for="paymentRef">Bank / Transfer Reference *</label>
+            <input type="text" id="paymentRef" placeholder="Reference / TT / Slip No." required />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 12px; margin-bottom:0;">
+          <label class="field-label" for="slipFile">Payment Slip / Receipt File *</label>
+          <input type="file" id="slipFile" accept="image/*,.pdf" required />
+          <div class="sub-hint" id="slipStatus">WhatsApp chat එකට attach කර Send කරන්න.</div>
+        </div>
+      </div>
+
+      <!-- 8. Extra helpful fields -->
+      <div class="field">
+        <label class="field-label" for="extraNotes">10. අමතර සටහන් (Optional)</label>
+        <textarea id="extraNotes" rows="2" placeholder="NDA, lab testing, SLS/export standards හෝ වෙනත් විශේෂ ඉල්ලීම්..."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-card">
+          <input type="checkbox" id="confirmSlip" required />
+          <span>DulaChem CEO සමඟ සාකච්ඡා කළ මුදලට ගෙවීම සිදු කර ඇති අතර, <strong>Payment Slip</strong> එක <strong>070 40 40 776</strong> WhatsApp වෙත අමුණා එවමි. *</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-wa">📲 WhatsApp හරහා Innovation Form එක එවන්න (070 40 40 776)</button>
+      <div class="hint">Submit කළ පසු WhatsApp විවෘත වේ. තෝරාගත් Payment Slip file එක chat එකට attach කර Send කරන්න.</div>
+    </form>
+  </div>
+
+  <script>
+    const WA_INTL = "94704040776";
+    let stepSeq = 0;
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function addMonthsISO(baseISO, months) {
+      const parts = (baseISO || todayISO()).split("-");
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1 + months, parseInt(parts[2], 10));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function copyAcc() {
+      navigator.clipboard.writeText("84143377");
+      alert("BOC Account Number (84143377) copy විය!");
+    }
+
+    function updateAmountPreview() {
+      const val = parseFloat(document.getElementById("agreedAmount").value) || 0;
+      document.getElementById("amountPreview").textContent = `Rs. ${val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const err = document.getElementById("formError");
+      const sources = Array.from(document.querySelectorAll('input[name="source"]:checked')).map(i => i.value);
+      const clientName = document.getElementById("clientName").value.trim();
+      const orgName = document.getElementById("orgName").value.trim() || "N/A";
+      const clientWa = document.getElementById("clientWa").value.trim();
+      const reqType = document.getElementById("requestType").value;
+      const scopeSummary = document.getElementById("scopeSummary").value.trim();
+      const entryDate = document.getElementById("entryDate").value;
+      const agreedAmount = parseFloat(document.getElementById("agreedAmount").value) || 0;
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const paymentRef = document.getElementById("paymentRef").value.trim();
+      const extraNotes = document.getElementById("extraNotes").value.trim() || "None";
+      const slipFile = document.getElementById("slipFile").files?.[0];
+
+      if (sources.length === 0) {
+        err.textContent = "කරුණාකර මුලින්ම දැනගත් මූලාශ්‍රය සඳහා අවම වශයෙන් එකක් Tick කරන්න.";
+        err.style.display = "block";
+        document.getElementById("sourceGroup").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!slipFile) {
+        err.textContent = "කරුණාකර Payment Slip / Receipt file එක තෝරන්න.";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+
+      const msg =
+        `*DulaChem — Innovation & Product Development Request*\n\n` +
+        `🔍 *Source:* ${sources.join(", ")}\n` +
+        `👤 *Name:* ${clientName}\n` +
+        `🏢 *Organization:* ${orgName}\n` +
+        `📱 *WhatsApp:* ${clientWa}\n` +
+        `🧪 *Type:* ${reqType}\n` +
+        `📝 *Summary:* ${scopeSummary}\n` +
+        `📅 *Date:* ${entryDate}\n` +
+        `💰 *Agreed Amount:* Rs. ${agreedAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\n` +
+        `💳 *Payment Method:* ${paymentMethod}\n` +
+        `🏦 *BOC Ref (84143377):* ${paymentRef}\n` +
+        `📎 *Slip File:* ${slipFile.name}\n` +
+        `📌 *Notes:* ${extraNotes}\n\n` +
+        `_(මෙම පණිවිඩය සමඟ Payment Slip එක WhatsApp chat එකට attach කර Send කරන්න)_`;
+
+      window.open(`https://wa.me/${WA_INTL}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const today = todayISO();
+      document.getElementById("entryDate").value = today;
+      document.getElementById("slipFile").addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        document.getElementById("slipStatus").textContent = f
+          ? `Selected: ${f.name} — WhatsApp chat එකට attach කරන්න`
+          : "WhatsApp chat එකට attach කර Send කරන්න.";
+      });
+    });
+  </script>
+</body>
+</html>
